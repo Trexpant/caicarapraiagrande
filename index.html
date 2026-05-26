@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caiçara — Residencial Praia Grande | Investimento no Litoral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #E8DDD0;
+    --sand-light: #F5F0E8;
+    --ocean-deep: #1A2E3B;
+    --ocean-mid: #2C4A5A;
+    --ocean-light: #3D6478;
+    --gold: #C9A96E;
+    --gold-light: #E2C998;
+    --white: #FAFAF7;
+    --text-dark: #1A1A1A;
+    --text-mid: #4A4A4A;
+    --text-light: #7A7A7A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(26,46,59,0.85), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 300; letter-spacing: 6px;
+    color: var(--sand); text-transform: uppercase;
+  }
+  .nav-cta {
+    background: var(--gold); color: var(--ocean-deep);
+    padding: 10px 24px; font-size: 12px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(165deg, var(--ocean-deep) 0%, var(--ocean-mid) 40%, #1E3D4F 70%, #162530 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+  }
+
+  /* Ocean wave texture */
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 80% 60%, rgba(201,169,110,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 10% 80%, rgba(61,100,120,0.4) 0%, transparent 60%);
+  }
+
+  /* Geometric accent */
+  #hero::after {
+    content: '';
+    position: absolute;
+    right: -100px; top: 50%;
+    transform: translateY(-50%);
+    width: 600px; height: 600px;
+    border: 1px solid rgba(201,169,110,0.15);
+    border-radius: 50%;
+    box-shadow: 0 0 0 80px rgba(201,169,110,0.04), 0 0 0 160px rgba(201,169,110,0.02);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 140px 60px 80px;
+    max-width: 680px;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px; font-weight: 400;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 8vw, 90px);
+    font-weight: 300; line-height: 0.95;
+    color: var(--sand); letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: rgba(232,221,208,0.6); font-weight: 300;
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 40px; margin-top: 16px;
+  }
+
+  .hero-desc {
+    font-size: 15px; line-height: 1.8;
+    color: rgba(232,221,208,0.75); font-weight: 300;
+    max-width: 480px; margin-bottom: 48px;
+  }
+
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--gold); color: var(--ocean-deep);
+    padding: 16px 36px; font-size: 12px; font-weight: 500;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,169,110,0.3); }
+
+  .btn-secondary {
+    background: transparent; color: var(--sand);
+    padding: 16px 36px; font-size: 12px; font-weight: 400;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    border: 1px solid rgba(232,221,208,0.3); cursor: pointer;
+    text-decoration: none; transition: all 0.3s; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Floating stats */
+  .hero-stats {
+    position: absolute; right: 60px; bottom: 80px;
+    display: flex; gap: 40px;
+    z-index: 2;
+  }
+  .stat {
+    text-align: center;
+    padding: 24px 28px;
+    border: 1px solid rgba(201,169,110,0.2);
+    background: rgba(26,46,59,0.6);
+    backdrop-filter: blur(10px);
+    position: relative;
+  }
+  .stat::before {
+    content: ''; position: absolute; top: -1px; left: 0; right: 0;
+    height: 2px; background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 300;
+    color: var(--gold-light); line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(232,221,208,0.5); margin-top: 6px;
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 30px; left: 60px;
+    display: flex; align-items: center; gap: 12px;
+    color: rgba(201,169,110,0.5); font-size: 10px;
+    letter-spacing: 3px; text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 40px; height: 1px; background: var(--gold);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; width: 20px; }
+    50% { opacity: 1; width: 50px; }
+  }
+
+  /* ─── ROI SECTION ─── */
+  #roi {
+    background: var(--sand-light);
+    padding: 100px 60px;
+    position: relative;
+  }
+  #roi::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--ocean-light), var(--gold));
+  }
+
+  .section-label {
+    font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px; font-weight: 500;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after {
+    content: ''; flex: 0 0 50px; height: 1px; background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 58px); font-weight: 300;
+    color: var(--ocean-deep); line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--ocean-light); }
+
+  .section-desc {
+    font-size: 15px; line-height: 1.8; color: var(--text-mid);
+    max-width: 540px; margin-bottom: 60px;
+  }
+
+  .roi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    background: rgba(26,46,59,0.1);
+  }
+
+  .roi-card {
+    background: var(--white);
+    padding: 40px 36px;
+    position: relative;
+    transition: all 0.4s;
+    overflow: hidden;
+  }
+  .roi-card:hover { background: var(--ocean-deep); }
+  .roi-card:hover .roi-num,
+  .roi-card:hover .roi-label { color: var(--sand); }
+  .roi-card:hover .roi-desc { color: rgba(232,221,208,0.6); }
+
+  .roi-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .roi-card:hover::before { opacity: 1; }
+
+  .roi-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300; line-height: 1;
+    color: var(--gold); margin-bottom: 4px;
+    transition: color 0.4s;
+  }
+  .roi-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--ocean-deep); margin-bottom: 16px;
+    transition: color 0.4s;
+  }
+  .roi-desc {
+    font-size: 13px; line-height: 1.7; color: var(--text-mid);
+    transition: color 0.4s;
+  }
+
+  /* ─── FEATURES ─── */
+  #features {
+    background: var(--ocean-deep);
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  .features-visual {
+    position: relative; height: 500px;
+  }
+  .feat-card-main {
+    position: absolute; left: 0; top: 0; right: 60px; bottom: 60px;
+    background: linear-gradient(135deg, var(--ocean-mid), #0F1E28);
+    border: 1px solid rgba(201,169,110,0.15);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 36px;
+    overflow: hidden;
+  }
+  .feat-card-main::before {
+    content: 'CAIÇARA';
+    position: absolute; top: -20px; left: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 160px; font-weight: 300;
+    color: rgba(201,169,110,0.04);
+    white-space: nowrap; line-height: 1;
+  }
+  .feat-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ocean-deep);
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 6px 14px; margin-bottom: 16px; width: fit-content;
+  }
+  .feat-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; color: var(--sand); font-weight: 300;
+    line-height: 1.3;
+  }
+
+  .feat-card-accent {
+    position: absolute; right: 0; bottom: 0; width: 200px; height: 200px;
+    background: linear-gradient(135deg, var(--gold), var(--ocean-light));
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center; text-align: center;
+    padding: 20px;
+  }
+  .accent-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px; font-weight: 300;
+    color: var(--ocean-deep); line-height: 1;
+  }
+  .accent-label {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--ocean-deep); opacity: 0.7; margin-top: 4px;
+  }
+
+  .features-list { }
+  .features-list .section-label { color: rgba(201,169,110,0.8); }
+  .features-list .section-title { color: var(--sand); }
+  .features-list .section-desc { color: rgba(232,221,208,0.6); }
+
+  .feat-items { display: flex; flex-direction: column; gap: 0; }
+  .feat-item {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(232,221,208,0.08);
+    display: flex; align-items: flex-start; gap: 20px;
+    cursor: default; transition: all 0.3s;
+  }
+  .feat-item:hover { padding-left: 8px; }
+  .feat-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    transition: all 0.3s;
+  }
+  .feat-item:hover .feat-icon {
+    background: var(--gold); border-color: var(--gold);
+  }
+  .feat-item-title {
+    font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--sand); margin-bottom: 4px; font-weight: 500;
+  }
+  .feat-item-desc {
+    font-size: 13px; color: rgba(232,221,208,0.5); line-height: 1.6;
+  }
+
+  /* ─── TIPOLOGIAS ─── */
+  #tipologias {
+    background: var(--white); padding: 100px 60px;
+  }
+
+  .tipos-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 60px; flex-wrap: wrap; gap: 20px;
+  }
+
+  .tipos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .tipo-card {
+    border: 1px solid rgba(26,46,59,0.1);
+    padding: 40px 36px;
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+  .tipo-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(26,46,59,0.1);
+  }
+  .tipo-card.featured {
+    background: var(--ocean-deep);
+    border-color: var(--gold);
+  }
+  .tipo-card.featured::before {
+    content: 'MAIS PROCURADO';
+    position: absolute; top: 20px; right: -30px;
+    background: var(--gold); color: var(--ocean-deep);
+    font-size: 9px; letter-spacing: 2px; padding: 5px 40px;
+    transform: rotate(45deg); font-weight: 500;
+  }
+
+  .tipo-area {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px; font-weight: 300;
+    color: var(--gold); line-height: 1;
+  }
+  .tipo-area span { font-size: 20px; }
+  .tipo-name {
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--ocean-light); margin: 8px 0 24px;
+  }
+  .tipo-card.featured .tipo-name { color: var(--gold-light); }
+
+  .tipo-feats {
+    list-style: none; margin-bottom: 28px;
+  }
+  .tipo-feats li {
+    font-size: 13px; color: var(--text-mid); padding: 6px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    display: flex; justify-content: space-between;
+  }
+  .tipo-card.featured .tipo-feats li {
+    color: rgba(232,221,208,0.7);
+    border-bottom-color: rgba(255,255,255,0.06);
+  }
+  .tipo-feats li span { color: var(--text-dark); font-weight: 500; }
+  .tipo-card.featured .tipo-feats li span { color: var(--sand); }
+
+  .tipo-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; color: var(--text-light);
+    margin-bottom: 4px;
+  }
+  .tipo-price-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; color: var(--ocean-deep); font-weight: 400;
+  }
+  .tipo-card.featured .tipo-price-val { color: var(--gold-light); }
+
+  /* ─── CALCULADORA ─── */
+  #calc {
+    background: linear-gradient(135deg, #0F1E28 0%, var(--ocean-deep) 50%, #1E3040 100%);
+    padding: 100px 60px;
+    position: relative; overflow: hidden;
+  }
+  #calc::before {
+    content: '';
+    position: absolute; right: -200px; top: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 70%);
+  }
+
+  .calc-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start; position: relative; z-index: 1;
+  }
+
+  .calc-form { }
+  .calc-form .section-label { color: rgba(201,169,110,0.8); }
+  .calc-form .section-title { color: var(--sand); }
+  .calc-form .section-desc { color: rgba(232,221,208,0.6); }
+
+  .input-group { margin-bottom: 28px; }
+  .input-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(201,169,110,0.7); margin-bottom: 10px; display: block;
+  }
+  .input-wrap { position: relative; }
+  .input-prefix {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    font-size: 13px; color: var(--gold); font-weight: 300;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  input[type="range"] {
+    width: 100%; appearance: none;
+    height: 2px; background: rgba(201,169,110,0.2);
+    outline: none; cursor: pointer; margin-top: 8px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--gold); cursor: pointer;
+    border: 2px solid var(--ocean-deep);
+  }
+  .range-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; color: var(--sand); font-weight: 300;
+  }
+  .range-sub {
+    font-size: 11px; color: rgba(232,221,208,0.4); letter-spacing: 1px; margin-top: 2px;
+  }
+
+  .calc-result {
+    padding: 48px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,169,110,0.2);
+    position: relative;
+  }
+  .calc-result::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--ocean-light));
+  }
+  .result-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(201,169,110,0.6); margin-bottom: 32px;
+  }
+  .result-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .result-row:last-of-type { border-bottom: none; }
+  .result-key {
+    font-size: 12px; color: rgba(232,221,208,0.5); letter-spacing: 1px;
+  }
+  .result-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; color: var(--sand); font-weight: 300;
+  }
+  .result-val.highlight {
+    font-size: 36px; color: var(--gold-light);
+  }
+  .result-cta { margin-top: 32px; width: 100%; text-align: center; display: block; }
+
+  /* ─── LOCALIZAÇÃO ─── */
+  #localizacao {
+    background: var(--sand-light);
+    padding: 100px 60px;
+  }
+  .loc-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start; margin-top: 60px;
+  }
+  .loc-map-placeholder {
+    background: linear-gradient(135deg, var(--ocean-deep), var(--ocean-mid));
+    height: 420px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .loc-map-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 60px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 60px);
+  }
+  .loc-pin {
+    width: 20px; height: 20px;
+    background: var(--gold); border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg); margin-bottom: 40px;
+    box-shadow: 0 0 0 6px rgba(201,169,110,0.2), 0 0 0 12px rgba(201,169,110,0.1);
+    animation: pinPulse 2s ease-in-out infinite;
+  }
+  @keyframes pinPulse {
+    0%, 100% { box-shadow: 0 0 0 6px rgba(201,169,110,0.2), 0 0 0 12px rgba(201,169,110,0.1); }
+    50% { box-shadow: 0 0 0 10px rgba(201,169,110,0.3), 0 0 0 20px rgba(201,169,110,0.1); }
+  }
+  .loc-map-label {
+    color: var(--sand); font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 300; letter-spacing: 2px;
+    text-align: center;
+  }
+  .loc-map-sub {
+    color: rgba(232,221,208,0.4); font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; margin-top: 6px;
+  }
+
+  .loc-distances { }
+  .dist-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 20px 0; border-bottom: 1px solid rgba(26,46,59,0.08);
+    transition: all 0.3s;
+  }
+  .dist-item:hover { padding-left: 8px; }
+  .dist-icon-wrap {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .dist-title {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--ocean-deep); font-weight: 500; margin-bottom: 2px;
+  }
+  .dist-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; color: var(--gold); font-weight: 300;
+  }
+  .dist-desc { font-size: 12px; color: var(--text-light); }
+
+  /* ─── PROVA SOCIAL ─── */
+  #prova {
+    background: var(--white); padding: 100px 60px;
+  }
+  .depo-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px; margin-top: 60px;
+  }
+  .depo-card {
+    padding: 40px 36px;
+    border: 1px solid rgba(26,46,59,0.08);
+    position: relative; transition: all 0.3s;
+  }
+  .depo-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .depo-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px; line-height: 0.5;
+    color: var(--gold); opacity: 0.3;
+    display: block; margin-bottom: 16px;
+  }
+  .depo-text {
+    font-size: 14px; line-height: 1.8; color: var(--text-mid);
+    font-style: italic; margin-bottom: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+  }
+  .depo-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .depo-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--ocean-mid), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 18px;
+    color: var(--white); font-weight: 600;
+  }
+  .depo-name {
+    font-size: 13px; font-weight: 500; color: var(--ocean-deep);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .depo-role { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+  .depo-stars { color: var(--gold); font-size: 11px; margin-top: 3px; }
+
+  /* ─── FAQ ─── */
+  #faq {
+    background: var(--sand-light); padding: 100px 60px;
+  }
+  .faq-list { max-width: 760px; margin-top: 60px; }
+  .faq-item {
+    border-bottom: 1px solid rgba(26,46,59,0.1);
+    overflow: hidden;
+  }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 0; cursor: pointer;
+    font-size: 15px; color: var(--ocean-deep); font-weight: 400;
+    transition: color 0.3s;
+  }
+  .faq-q:hover { color: var(--gold); }
+  .faq-icon {
+    width: 28px; height: 28px;
+    border: 1px solid currentColor;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 16px; transition: all 0.3s;
+  }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .faq-a.open { max-height: 200px; }
+  .faq-a p {
+    font-size: 14px; line-height: 1.8; color: var(--text-mid);
+    padding-bottom: 24px;
+  }
+
+  /* ─── FORM ─── */
+  #contato {
+    background: var(--ocean-deep); padding: 100px 60px;
+    position: relative; overflow: hidden;
+  }
+  #contato::before {
+    content: 'CAIÇARA';
+    position: absolute; bottom: -60px; right: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 200px; font-weight: 300;
+    color: rgba(201,169,110,0.04); line-height: 1;
+    white-space: nowrap;
+  }
+
+  .form-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start; position: relative; z-index: 1;
+  }
+  .form-copy .section-label { color: rgba(201,169,110,0.8); }
+  .form-copy .section-title { color: var(--sand); }
+  .form-copy .section-desc { color: rgba(232,221,208,0.6); }
+
+  .urgency-box {
+    margin-top: 40px; padding: 24px 28px;
+    border: 1px solid rgba(201,169,110,0.2);
+    background: rgba(255,255,255,0.03);
+  }
+  .urgency-title {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .urgency-text { font-size: 13px; color: rgba(232,221,208,0.6); line-height: 1.6; }
+  .units-left {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; color: var(--gold-light); font-weight: 300;
+    margin: 12px 0 4px;
+  }
+
+  form { display: flex; flex-direction: column; gap: 16px; }
+
+  .field {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .field label {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(201,169,110,0.6);
+  }
+  .field input, .field select, .field textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(232,221,208,0.12);
+    padding: 14px 16px; color: var(--sand);
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color 0.3s;
+    appearance: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--gold);
+  }
+  .field input::placeholder, .field textarea::placeholder { color: rgba(232,221,208,0.2); }
+  .field select option { background: var(--ocean-deep); color: var(--sand); }
+  .field textarea { resize: none; height: 80px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .submit-btn {
+    background: var(--gold); color: var(--ocean-deep);
+    padding: 18px; font-size: 11px; font-weight: 500;
+    letter-spacing: 3px; text-transform: uppercase;
+    border: none; cursor: pointer; transition: all 0.3s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,169,110,0.2); }
+  .form-note {
+    font-size: 11px; color: rgba(232,221,208,0.3);
+    text-align: center; margin-top: 4px; line-height: 1.6;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0C1820;
+    padding: 48px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 300; letter-spacing: 6px;
+    color: rgba(232,221,208,0.4); text-transform: uppercase;
+  }
+  .footer-text {
+    font-size: 11px; color: rgba(232,221,208,0.2);
+    letter-spacing: 1px; text-align: center;
+  }
+  .footer-badge {
+    font-size: 11px; color: var(--gold); letter-spacing: 2px;
+    text-transform: uppercase; opacity: 0.6;
+  }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .wa-float {
+    position: fixed; bottom: 30px; right: 30px; z-index: 200;
+    background: #25D366; color: white;
+    width: 58px; height: 58px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    animation: waPulse 3s ease-in-out infinite;
+    transition: transform 0.3s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 40px rgba(37,211,102,0.7); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .hero-content { padding: 120px 24px 60px; }
+    .hero-stats { position: static; padding: 40px 24px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; }
+    #roi, #tipologias, #localizacao, #prova, #faq, #contato, #calc { padding: 70px 24px; }
+    #features { grid-template-columns: 1fr; padding: 70px 24px; gap: 40px; }
+    .calc-grid, .loc-grid, .form-grid { grid-template-columns: 1fr; gap: 40px; }
+    .features-visual { height: 300px; }
+    .scroll-hint { display: none; }
+    footer { padding: 36px 24px; flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .tipos-header { flex-direction: column; align-items: flex-start; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ─── ENTRADA ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag  { animation: fadeUp 0.7s ease both 0.2s; }
+  .hero-title { animation: fadeUp 0.7s ease both 0.4s; }
+  .hero-subtitle { animation: fadeUp 0.7s ease both 0.5s; }
+  .hero-desc  { animation: fadeUp 0.7s ease both 0.6s; }
+  .hero-ctas  { animation: fadeUp 0.7s ease both 0.75s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Caiçara</div>
+  <a href="#contato" class="nav-cta">Garantir minha unidade</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Lançamento Exclusivo · Praia Grande SP</div>
+    <h1 class="hero-title">Residencial<br><em>Caiçara</em></h1>
+    <p class="hero-subtitle">Investimento com vista para o futuro</p>
+    <p class="hero-desc">
+      Um empreendimento projetado para quem enxerga além da beleza do litoral paulista — e reconhece o potencial de valorização de um dos mercados imobiliários que mais cresce no Brasil.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contato" class="btn-primary">Quero investir</a>
+      <a href="#tipologias" class="btn-secondary">Ver plantas</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">35<span style="font-size:20px">%</span></div>
+      <div class="stat-label">Valorização estimada</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">200<span style="font-size:20px">m</span></div>
+      <div class="stat-label">Do mar</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">40<span style="font-size:20px">+</span></div>
+      <div class="stat-label">Unidades</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Conheça o investimento
+  </div>
+</section>
+
+<!-- ROI -->
+<section id="roi">
+  <div class="section-label">Por que investir</div>
+  <h2 class="section-title">O litoral paulista<br>como <em>ativo financeiro</em></h2>
+  <p class="section-desc">
+    Praia Grande registra crescimento consistente no preço do m² nos últimos 4 anos. Comprar na planta ainda é a entrada mais inteligente nesse mercado.
+  </p>
+
+  <div class="roi-grid">
+    <div class="roi-card">
+      <div class="roi-num">35%</div>
+      <div class="roi-label">Valorização na entrega</div>
+      <div class="roi-desc">Estimativa baseada na média histórica de empreendimentos na orla de Praia Grande — compra na planta vs. valor na entrega da obra.</div>
+    </div>
+    <div class="roi-card">
+      <div class="roi-num">8–12×</div>
+      <div class="roi-label">Acima da poupança</div>
+      <div class="roi-desc">Retorno projetado supera significativamente investimentos convencionais, com o diferencial da valorização patrimonial permanente.</div>
+    </div>
+    <div class="roi-card">
+      <div class="roi-num">R$2k+</div>
+      <div class="roi-label">Renda por temporada/mês</div>
+      <div class="roi-desc">Potencial de renda passiva com aluguel por temporada em uma das praias mais frequentadas do estado de São Paulo.</div>
+    </div>
+    <div class="roi-card">
+      <div class="roi-num">5×</div>
+      <div class="roi-label">Crescimento do m²</div>
+      <div class="roi-desc">O metro quadrado em Praia Grande cresceu 5 vezes nos últimos 10 anos. A tendência se mantém com infraestrutura urbana em expansão.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES / DIFERENCIAIS -->
+<section id="features">
+  <div class="features-visual">
+    <div class="feat-card-main">
+      <span class="feat-badge">Praia Grande · SP</span>
+      <div class="feat-card-title">Arquitetura pensada<br>para a vida à beira-mar</div>
+    </div>
+    <div class="feat-card-accent">
+      <div class="accent-num">2026</div>
+      <div class="accent-label">Previsão de entrega</div>
+    </div>
+  </div>
+
+  <div class="features-list">
+    <div class="section-label">Diferenciais</div>
+    <h2 class="section-title">O que torna o<br><em>Caiçara único</em></h2>
+    <p class="section-desc">Cada detalhe foi projetado para maximizar o valor do seu investimento e a qualidade de vida dos moradores.</p>
+
+    <div class="feat-items">
+      <div class="feat-item">
+        <div class="feat-icon">🏊</div>
+        <div>
+          <div class="feat-item-title">Piscina com vista para o mar</div>
+          <div class="feat-item-desc">Área de lazer completa com deck molhado e solarium integrado ao paisagismo</div>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">🔐</div>
+        <div>
+          <div class="feat-item-title">Portaria 24h com tecnologia</div>
+          <div class="feat-item-desc">Controle de acesso biométrico, câmeras HD e interfone por aplicativo</div>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">🍳</div>
+        <div>
+          <div class="feat-item-title">Varanda gourmet</div>
+          <div class="feat-item-desc">Todas as unidades com varanda ampliada preparada para churrasqueira</div>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">🚗</div>
+        <div>
+          <div class="feat-item-title">Vaga coberta garantida</div>
+          <div class="feat-item-desc">Garagem coberta por unidade com infraestrutura para carro elétrico</div>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">📦</div>
+        <div>
+          <div class="feat-item-title">Armários náuticos</div>
+          <div class="feat-item-desc">Guarda-volumes para equipamentos de praia e surf por unidade</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOLOGIAS -->
+<section id="tipologias">
+  <div class="tipos-header">
+    <div>
+      <div class="section-label">Plantas e unidades</div>
+      <h2 class="section-title">Escolha o <em>seu</em><br>investimento</h2>
+    </div>
+    <p style="font-size:13px;color:var(--text-light);max-width:280px;line-height:1.7;">Unidades projetadas para maximizar a percepção de espaço e valor de locação. Acabamentos de alto padrão em todas as tipologias.</p>
+  </div>
+
+  <div class="tipos-grid">
+    <div class="tipo-card">
+      <div class="tipo-area">45<span>m²</span></div>
+      <div class="tipo-name">Studio Investidor</div>
+      <ul class="tipo-feats">
+        <li>Quartos <span>1 suíte</span></li>
+        <li>Banheiros <span>1</span></li>
+        <li>Varanda <span>8m²</span></li>
+        <li>Garagem <span>1 vaga</span></li>
+      </ul>
+      <div class="tipo-price">A partir de</div>
+      <div class="tipo-price-val">R$ 290.000</div>
+    </div>
+
+    <div class="tipo-card featured">
+      <div class="tipo-area">63<span>m²</span></div>
+      <div class="tipo-name">2 Dormitórios Plus</div>
+      <ul class="tipo-feats">
+        <li>Quartos <span>2 (1 suíte)</span></li>
+        <li>Banheiros <span>2</span></li>
+        <li>Varanda <span>12m²</span></li>
+        <li>Garagem <span>1 vaga</span></li>
+      </ul>
+      <div class="tipo-price">A partir de</div>
+      <div class="tipo-price-val">R$ 420.000</div>
+    </div>
+
+    <div class="tipo-card">
+      <div class="tipo-area">82<span>m²</span></div>
+      <div class="tipo-name">3 Dormitórios Vista Mar</div>
+      <ul class="tipo-feats">
+        <li>Quartos <span>3 (1 suíte)</span></li>
+        <li>Banheiros <span>2</span></li>
+        <li>Varanda <span>16m²</span></li>
+        <li>Garagem <span>2 vagas</span></li>
+      </ul>
+      <div class="tipo-price">A partir de</div>
+      <div class="tipo-price-val">R$ 580.000</div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section id="calc">
+  <div class="calc-grid">
+    <div class="calc-form">
+      <div class="section-label">Simulação de retorno</div>
+      <h2 class="section-title">Calcule o seu<br><em>rendimento</em></h2>
+      <p class="section-desc">Simule quanto seu investimento pode render até a entrega do empreendimento, com base no histórico de valorização da região.</p>
+
+      <div class="input-group">
+        <label class="input-label">Valor do investimento</label>
+        <div class="range-val" id="investVal">R$ 290.000</div>
+        <div class="range-sub">Arraste para ajustar</div>
+        <input type="range" id="investRange" min="290000" max="580000" step="10000" value="290000" oninput="calcROI()">
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Valorização projetada</label>
+        <div class="range-val" id="valorVal">30%</div>
+        <div class="range-sub">Baseado no histórico da região</div>
+        <input type="range" id="valorRange" min="20" max="40" step="5" value="30" oninput="calcROI()">
+      </div>
+    </div>
+
+    <div class="calc-result">
+      <div class="result-label">Projeção de retorno · Caiçara</div>
+      <div class="result-row">
+        <span class="result-key">Valor de entrada</span>
+        <span class="result-val" id="res-entrada">R$ 290.000</span>
+      </div>
+      <div class="result-row">
+        <span class="result-key">Valorização estimada</span>
+        <span class="result-val" id="res-ganho" style="color:var(--gold)">R$ 87.000</span>
+      </div>
+      <div class="result-row">
+        <span class="result-key">Valor projetado na entrega</span>
+        <span class="result-val highlight" id="res-total">R$ 377.000</span>
+      </div>
+      <div class="result-row">
+        <span class="result-key">Renda anual estimada (temporada)</span>
+        <span class="result-val" id="res-aluguel" style="color:var(--gold-light)">R$ 24.000</span>
+      </div>
+      <a href="#contato" class="btn-primary result-cta">Quero garantir esta unidade →</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section id="localizacao">
+  <div class="section-label">Onde estamos</div>
+  <h2 class="section-title">Posição <em>privilegiada</em><br>em Praia Grande</h2>
+
+  <div class="loc-grid">
+    <div class="loc-map-placeholder">
+      <div class="loc-pin"></div>
+      <div class="loc-map-label">Residencial Caiçara</div>
+      <div class="loc-map-sub">Praia Grande · SP</div>
+    </div>
+
+    <div class="loc-distances">
+      <div class="dist-item">
+        <div class="dist-icon-wrap">🌊</div>
+        <div>
+          <div class="dist-title">Praia</div>
+          <div class="dist-val">200 m</div>
+          <div class="dist-desc">Acesso a pé pela orla</div>
+        </div>
+      </div>
+      <div class="dist-item">
+        <div class="dist-icon-wrap">🛒</div>
+        <div>
+          <div class="dist-title">Comércio e serviços</div>
+          <div class="dist-val">500 m</div>
+          <div class="dist-desc">Supermercados, farmácias e restaurantes</div>
+        </div>
+      </div>
+      <div class="dist-item">
+        <div class="dist-icon-wrap">🛣️</div>
+        <div>
+          <div class="dist-title">Rod. Padre Manoel da Nóbrega</div>
+          <div class="dist-val">2 km</div>
+          <div class="dist-desc">Acesso rápido a Santos e São Paulo</div>
+        </div>
+      </div>
+      <div class="dist-item">
+        <div class="dist-icon-wrap">🏙️</div>
+        <div>
+          <div class="dist-title">São Paulo Capital</div>
+          <div class="dist-val">95 km</div>
+          <div class="dist-desc">Aprox. 1h20 pela Via Anchieta</div>
+        </div>
+      </div>
+      <div class="dist-item">
+        <div class="dist-icon-wrap">🏥</div>
+        <div>
+          <div class="dist-title">Hospital Regional</div>
+          <div class="dist-val">3 km</div>
+          <div class="dist-desc">Atendimento 24h</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA SOCIAL -->
+<section id="prova">
+  <div class="section-label">Depoimentos</div>
+  <h2 class="section-title">Investidores que já<br><em>confiam</em> na incorporadora</h2>
+
+  <div class="depo-grid">
+    <div class="depo-card">
+      <span class="depo-quote">"</span>
+      <p class="depo-text">Comprei na planta em 2021 e na entrega o apartamento tinha valorizado 38%. Já está gerando renda pelo Airbnb desde o primeiro mês.</p>
+      <div class="depo-author">
+        <div class="depo-avatar">RM</div>
+        <div>
+          <div class="depo-name">Ricardo M.</div>
+          <div class="depo-role">Investidor · São Paulo</div>
+          <div class="depo-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="depo-card">
+      <span class="depo-quote">"</span>
+      <p class="depo-text">A construtora cumpriu o prazo, a qualidade do acabamento superou o esperado. Meu segundo investimento com eles — não penso duas vezes.</p>
+      <div class="depo-author">
+        <div class="depo-avatar">CF</div>
+        <div>
+          <div class="depo-name">Carla F.</div>
+          <div class="depo-role">Investidora · Santos</div>
+          <div class="depo-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="depo-card">
+      <span class="depo-quote">"</span>
+      <p class="depo-text">Diversifiquei da bolsa para imóveis na planta no litoral. A relação risco-retorno é muito mais interessante, especialmente com a demanda por temporada crescendo.</p>
+      <div class="depo-author">
+        <div class="depo-avatar">MV</div>
+        <div>
+          <div class="depo-name">Marcos V.</div>
+          <div class="depo-role">Investidor · Campinas</div>
+          <div class="depo-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-label">Dúvidas frequentes</div>
+  <h2 class="section-title">Tudo que você precisa<br><em>saber antes de investir</em></h2>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Como funciona o pagamento na planta?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <p>Durante a obra, você paga parcelas mensais reajustadas pelo INCC. O saldo restante é financiado via banco (CEF, Bradesco, Itaú) na entrega das chaves. É possível usar FGTS na amortização.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Qual é a previsão de entrega?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <p>A previsão de entrega é para o segundo semestre de 2026, com prazo de tolerância contratual de 180 dias. O cronograma de obras está disponível para acompanhamento online.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Posso revender minha unidade antes da entrega?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <p>Sim. A cessão de direitos é permitida mediante aprovação da incorporadora. Muitos investidores optam por essa estratégia para realizar o lucro ainda durante a obra, sem aguardar a entrega.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Qual a tributação sobre o lucro imobiliário?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <p>O ganho de capital na venda de imóveis é tributado em 15% para lucros até R$ 5 milhões. Existe isenção para venda de imóvel residencial com reinvestimento em outro imóvel em até 180 dias. Consulte seu contador para estratégias de otimização fiscal.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        O empreendimento é registrado no RGI e tem patrimônio de afetação?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <p>Sim. O Caiçara opera com patrimônio de afetação, o que significa que os recursos são mantidos separados do capital da incorporadora, garantindo a continuidade da obra independentemente de eventuais problemas financeiros da empresa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULÁRIO -->
+<section id="contato">
+  <div class="form-grid">
+    <div class="form-copy">
+      <div class="section-label">Condições exclusivas</div>
+      <h2 class="section-title">Garanta sua<br><em>unidade agora</em></h2>
+      <p class="section-desc">Pré-cadastro exclusivo com condições especiais de lançamento. Desconto para pagamento à vista e tabela preferencial de parcelas.</p>
+
+      <div class="urgency-box">
+        <div class="urgency-title">⚡ Disponibilidade limitada</div>
+        <div class="units-left">12 unidades</div>
+        <div class="urgency-text">restantes com condições de lançamento. Após esgotamento, os valores sofrem reajuste de tabela.</div>
+      </div>
+    </div>
+
+    <form onsubmit="submitForm(event)">
+      <div class="form-row">
+        <div class="field">
+          <label>Nome completo</label>
+          <input type="text" placeholder="Seu nome" required>
+        </div>
+        <div class="field">
+          <label>WhatsApp</label>
+          <input type="tel" placeholder="(13) 9 0000-0000" required>
+        </div>
+      </div>
+      <div class="field">
+        <label>E-mail</label>
+        <input type="email" placeholder="seu@email.com" required>
+      </div>
+      <div class="field">
+        <label>Perfil de investidor</label>
+        <select>
+          <option value="">Selecione seu perfil</option>
+          <option>Primeira aquisição — busco valorização</option>
+          <option>Renda por temporada (Airbnb)</option>
+          <option>Portfólio imobiliário — múltiplos imóveis</option>
+          <option>Uso próprio + rentabilidade</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tipologia de interesse</label>
+        <select>
+          <option value="">Selecione a planta</option>
+          <option>Studio 45m² — A partir de R$ 290.000</option>
+          <option>2 Dormitórios 63m² — A partir de R$ 420.000</option>
+          <option>3 Dormitórios 82m² — A partir de R$ 580.000</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Mensagem (opcional)</label>
+        <textarea placeholder="Dúvidas, condições de pagamento, visita ao stand..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Quero receber a apresentação completa</button>
+      <p class="form-note">Seus dados são confidenciais. Sem spam. Um consultor entrará em contato em até 2 horas.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Caiçara · Praia Grande</div>
+  <div class="footer-text">© 2025 Residencial Caiçara. Todas as imagens são ilustrativas.<br>Valores e projeções sujeitos a alteração. CRECI/SP em processo de registro.</div>
+  <div class="footer-badge">Lançamento 2025</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5513999999999?text=Olá!%20Tenho%20interesse%20no%20Residencial%20Caiçara%20em%20Praia%20Grande." class="wa-float" title="Falar no WhatsApp">💬</a>
+
+<script>
+  // FAQ Toggle
+  function toggleFaq(el) {
+    const answer = el.nextElementSibling;
+    const icon = el.querySelector('.faq-icon');
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+    if (!isOpen) {
+      answer.classList.add('open');
+      icon.textContent = '−';
+    }
+  }
+
+  // Calculator
+  function fmt(n) {
+    return 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+  }
+
+  function calcROI() {
+    const invest = parseInt(document.getElementById('investRange').value);
+    const valPct = parseInt(document.getElementById('valorRange').value);
+    const ganho  = invest * (valPct / 100);
+    const total  = invest + ganho;
+    const aluguelMensal = invest > 400000 ? 2800 : invest > 340000 ? 2200 : 1800;
+
+    document.getElementById('investVal').textContent = fmt(invest);
+    document.getElementById('valorVal').textContent  = valPct + '%';
+    document.getElementById('res-entrada').textContent = fmt(invest);
+    document.getElementById('res-ganho').textContent   = fmt(ganho);
+    document.getElementById('res-total').textContent   = fmt(total);
+    document.getElementById('res-aluguel').textContent = fmt(aluguelMensal * 12) + '/ano';
+  }
+
+  // Form
+  function submitForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.submit-btn');
+    btn.textContent = '✓ Enviado! Falaremos em breve via WhatsApp.';
+    btn.style.background = '#2C4A5A';
+    btn.style.color = '#E8DDD0';
+    btn.disabled = true;
+  }
+
+  // Scroll reveal (simples)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.roi-card, .tipo-card, .depo-card, .dist-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
